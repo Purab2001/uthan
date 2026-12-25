@@ -1,0 +1,321 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{
+					"color": "#FFFFFF",
+					"name": "White",
+					"slug": "base"
+				},
+				{
+					"color": "#16201C",
+					"name": "Ink",
+					"slug": "contrast"
+				},
+				{
+					"color": "#E9B63B",
+					"name": "Marigold",
+					"slug": "accent-1"
+				},
+				{
+					"color": "#A3301F",
+					"name": "Red oxide",
+					"slug": "accent-2"
+				},
+				{
+					"color": "#17493C",
+					"name": "Shutter green",
+					"slug": "accent-3"
+				},
+				{
+					"color": "#4F5F57",
+					"name": "Moss grey",
+					"slug": "accent-4"
+				},
+				{
+					"color": "#CFDDD3",
+					"name": "Lime shade",
+					"slug": "accent-5"
+				},
+				{
+					"color": "color-mix(in srgb, currentColor 20%, transparent)",
+					"name": "Hairline",
+					"slug": "accent-6"
+				}
+			]
+		},
+		"layout": {
+			"contentSize": "720px",
+			"wideSize": "1240px"
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"spacingSizes": [
+				{
+					"slug": "20",
+					"name": "Tiny",
+					"size": "10px"
+				},
+				{
+					"slug": "30",
+					"name": "X-Small",
+					"size": "20px"
+				},
+				{
+					"slug": "40",
+					"name": "Small",
+					"size": "30px"
+				},
+				{
+					"slug": "50",
+					"name": "Regular",
+					"size": "clamp(20px, 5vw, 64px)"
+				},
+				{
+					"slug": "60",
+					"name": "Large",
+					"size": "clamp(48px, 6vw, 76px)"
+				},
+				{
+					"slug": "70",
+					"name": "X-Large",
+					"size": "clamp(56px, 7vw, 90px)"
+				},
+				{
+					"slug": "80",
+					"name": "XX-Large",
+					"size": "clamp(70px, 10vw, 140px)"
+				}
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"fontSizes": [
+				{
+					"slug": "small",
+					"name": "Small",
+					"size": "0.9375rem",
+					"fluid": false
+				},
+				{
+					"slug": "medium",
+					"name": "Medium",
+					"size": "1.0625rem",
+					"fluid": false
+				},
+				{
+					"slug": "large",
+					"name": "Large",
+					"size": "1.1875rem",
+					"fluid": {
+						"min": "1.125rem",
+						"max": "1.1875rem"
+					}
+				},
+				{
+					"slug": "x-large",
+					"name": "Extra large",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.375rem",
+						"max": "1.5rem"
+					}
+				},
+				{
+					"slug": "xx-large",
+					"name": "Heading",
+					"size": "2.625rem",
+					"fluid": {
+						"min": "2rem",
+						"max": "2.625rem"
+					}
+				},
+				{
+					"slug": "huge",
+					"name": "Hero",
+					"size": "3.75rem",
+					"fluid": {
+						"min": "2.5rem",
+						"max": "3.75rem"
+					}
+				}
+			],
+			"fontFamilies": [
+				{
+					"name": "Hind Siliguri",
+					"slug": "hind-siliguri",
+					"fontFamily": "\"Hind Siliguri\", \"Segoe UI\", sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Hind Siliguri",
+							"fontWeight": "400",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/hind-siliguri-400.woff2"
+							]
+						},
+						{
+							"fontFamily": "Hind Siliguri",
+							"fontWeight": "500",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/hind-siliguri-500.woff2"
+							]
+						},
+						{
+							"fontFamily": "Hind Siliguri",
+							"fontWeight": "600",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/hind-siliguri-600.woff2"
+							]
+						}
+					]
+				},
+				{
+					"name": "Anek Latin",
+					"slug": "anek-latin",
+					"fontFamily": "\"Anek Latin\", Arial, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Anek Latin",
+							"fontWeight": "700",
+							"fontStyle": "normal",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/anek-latin-700.woff2"
+							],
+							"fontStretch": "112%"
+						}
+					]
+				}
+			]
+		}
+	},
+	"styles": {
+		"spacing": {
+			"blockGap": "1.25rem",
+			"padding": {
+				"left": "var:preset|spacing|50",
+				"right": "var:preset|spacing|50"
+			}
+		},
+		"typography": {
+			"fontFamily": "var:preset|font-family|hind-siliguri",
+			"fontSize": "var:preset|font-size|medium",
+			"fontWeight": "400",
+			"letterSpacing": "0",
+			"lineHeight": "1.55"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|anek-latin",
+					"fontWeight": "700",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var:preset|font-size|xx-large"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var:preset|font-size|x-large"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var:preset|font-size|large"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var:preset|color|accent-1",
+					"text": "var:preset|color|contrast"
+				},
+				"border": {
+					"radius": "4px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "13px",
+						"bottom": "13px",
+						"left": "26px",
+						"right": "26px"
+					}
+				},
+				"typography": {
+					"fontSize": "var:preset|font-size|medium",
+					"fontWeight": "600",
+					"lineHeight": "1.5"
+				},
+				":hover": {
+					"color": {
+						"background": "color-mix(in srgb, var(--wp--preset--color--accent-1) 85%, #000)",
+						"text": "var:preset|color|contrast"
+					}
+				},
+				":focus": {
+					"outline": {
+						"color": "var:preset|color|accent-4",
+						"offset": "2px"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|anek-latin",
+					"fontWeight": "700",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.01em",
+					"fontSize": "1.75rem"
+				}
+			},
+			"core/navigation": {
+				"typography": {
+					"fontSize": "var:preset|font-size|medium",
+					"fontWeight": "500"
+				}
+			},
+			"core/post-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|anek-latin",
+					"fontWeight": "700",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"core/query-title": {
+				"typography": {
+					"fontFamily": "var:preset|font-family|anek-latin",
+					"fontWeight": "700",
+					"lineHeight": "1.05",
+					"letterSpacing": "-0.01em"
+				}
+			},
+			"woocommerce/product-price": {
+				"typography": {
+					"fontWeight": "600"
+				}
+			}
+		}
+	}
+}

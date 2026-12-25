@@ -1,0 +1,11 @@
+{
+  "name": "uthan",
+  "private": true,
+  "description": "Uthan: a concept WooCommerce store with a custom child theme.",
+  "scripts": {
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "seed": "wp-env run cli php -d memory_limit=512M /usr/local/bin/wp eval-file wp-content/uthan-scripts/seed.php"
+  },
+  "devDependencies": { "@wordpress/env": "12.4.1" }
+}

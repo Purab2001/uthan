@@ -1,0 +1,131 @@
+/*
+Theme Name: Uthan Child
+Theme URI: https://abirshahadatpurab.me
+Description: Child theme of Twenty Twenty-Five for Uthan, a concept made-to-order furniture store built with WooCommerce.
+Author: Abir Shahadat Purab
+Author URI: https://abirshahadatpurab.me
+Template: twentytwentyfive
+Version: 0.1.0
+Requires at least: 7.1
+Requires PHP: 7.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: uthan
+*/
+
+/* Colours, type and spacing live in theme.json. This file only holds what theme.json can't express. */
+
+.wp-site-blocks > * { margin-block-start: 0; }
+
+h1, h2, h3, h4 { font-stretch: 112%; text-wrap: balance; }
+
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+/* Header */
+.uthan-header .wp-block-site-title a,
+.uthan-header .wp-block-navigation-item__content {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+}
+.uthan-brand .wp-block-image { line-height: 0; }
+
+/* Hero: picture runs edge to edge, words come first on small screens */
+.uthan-hero { min-height: min(600px, 82vh); }
+.uthan-hero.wp-block-media-text > .wp-block-media-text__content {
+	padding: 56px 32px 56px var(--wp--style--root--padding-left);
+}
+@media (max-width: 781px) {
+	.uthan-hero { min-height: 0; }
+	.uthan-hero.wp-block-media-text > .wp-block-media-text__content { grid-row: 1; }
+	.uthan-hero.wp-block-media-text > .wp-block-media-text__media { grid-row: 2; height: 400px; }
+}
+@media (max-width: 600px) {
+	.uthan-hero.wp-block-media-text.is-stacked-on-mobile { grid-template-columns: 100% !important; }
+}
+
+/* Product grids */
+.uthan-products .wc-block-product {
+	display: flex;
+	flex-direction: column;
+}
+.uthan-products .wc-block-components-product-image { margin-bottom: 18px; }
+.uthan-products .wc-block-components-product-image img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.uthan-products .uthan-product-row { margin-top: auto; padding-top: 6px; }
+.uthan-products .wc-block-components-product-button { margin: 0; }
+.uthan-products .wc-block-components-product-button .wp-block-button__link {
+	min-height: 44px;
+	padding: 0;
+	color: var(--wp--preset--color--accent-2);
+	background: none;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+.uthan-products .wc-block-components-product-button .added_to_cart { color: var(--wp--preset--color--accent-3); font-weight: 600; }
+
+/* Product page */
+.uthan-stage.wp-block-columns { gap: 0; }
+.uthan-stage .woocommerce-product-gallery {
+	float: none;
+	width: 100% !important;
+	height: 100%;
+	margin: 0;
+}
+.uthan-stage .woocommerce-product-gallery { margin-bottom: 0 !important; }
+.uthan-stage .wp-block-woocommerce-product-image-gallery { height: 100%; max-width: none; }
+@media (min-width: 782px) {
+	.uthan-stage .woocommerce-product-gallery:not(:has(.flex-control-thumbs)) :is(.woocommerce-product-gallery__wrapper, .woocommerce-product-gallery__image, .woocommerce-product-gallery__image a) { height: 100%; }
+	.uthan-stage .woocommerce-product-gallery:not(:has(.flex-control-thumbs)) img { height: 100% !important; object-fit: cover; }
+}
+.uthan-stage .woocommerce-product-gallery img { display: block; width: 100%; }
+.uthan-buy .wp-block-add-to-cart-form,
+.uthan-buy .wp-block-add-to-cart-form .product { margin: 0; padding: 0; }
+.uthan-buy form.cart { display: flex; gap: 12px; margin: 0 !important; padding: 0; }
+.uthan-buy form.cart::before,
+.uthan-buy form.cart::after { display: none !important; }
+.uthan-buy form.cart .quantity { margin: 0 !important; }
+.uthan-buy .wp-block-woocommerce-product-price .amount { line-height: 1.05; }
+.uthan-buy form.cart .qty {
+	width: 76px;
+	min-height: 52px;
+	border: 0;
+	border-radius: 4px;
+	font: 600 1rem var(--wp--preset--font-family--hind-siliguri);
+	text-align: center;
+}
+.uthan-buy form.cart .single_add_to_cart_button { flex: 1; min-height: 52px; }
+.uthan-specs table { width: 100%; border-collapse: collapse; border: 0; }
+.uthan-specs :is(th, td) {
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	background: none;
+	font-style: normal;
+	text-align: left;
+}
+.uthan-specs th { font-weight: 400; }
+.uthan-specs td { font-weight: 600; text-align: right; }
+.uthan-specs td p { margin: 0; padding: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+	*, ::before, ::after { transition: none !important; animation: none !important; }
+}
+
+/* Footer links sit in two columns */
+.uthan-footer-nav .wp-block-navigation__container { display: grid; grid-template-columns: repeat(2, max-content); }
+.uthan-footer-nav .wp-block-navigation-item__content { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Shop sorting */
+.wc-block-catalog-sorting select.orderby,
+.woocommerce-ordering select.orderby {
+	min-height: 44px;
+	padding: 0 12px;
+	color: inherit;
+	background: var(--wp--preset--color--base);
+	border: 1px solid var(--wp--preset--color--accent-4);
+	border-radius: 4px;
+	font: 500 1rem var(--wp--preset--font-family--hind-siliguri);
+}
