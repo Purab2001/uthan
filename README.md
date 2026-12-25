@@ -34,7 +34,7 @@ Open http://localhost:8888. The admin is at `/wp-admin`, with the standard wp-en
 
 `npm run demo` packs the store into `playground/uthan-demo.zip`, which [WordPress Playground](https://wordpress.org/playground/) can open without a server. Run it again after changing the theme, plugin or sample content, and commit the new file.
 
-[Open the full store in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Purab2001/uthan/configurator-plugin/playground/uthan-demo.zip)
+[Open the full store in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Purab2001/uthan/main/playground/uthan-demo.zip)
 
 To try it on your own computer first (needs Node.js 24.18 or later):
 
