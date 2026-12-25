@@ -30,6 +30,20 @@ Open http://localhost:8888. The admin is at `/wp-admin`, with the standard wp-en
 - Shop staff edit options under **Products > Edit > Configurator**.
 - Options are normal form fields, so buying also works without JavaScript.
 
+## The browser demo
+
+`npm run demo` packs the store into `playground/uthan-demo.zip`, which [WordPress Playground](https://wordpress.org/playground/) can open without a server. Run it again after changing the theme, plugin or sample content, and commit the new file.
+
+[Open the full store in your browser](https://playground.wordpress.net/?blueprint-url=https://raw.githubusercontent.com/Purab2001/uthan/configurator-plugin/playground/uthan-demo.zip)
+
+To try it on your own computer first (needs Node.js 24.18 or later):
+
+```bash
+npx @wp-playground/cli@3.1.72 server --blueprint=playground/uthan-demo.zip
+```
+
+The first start is slow, because it downloads and installs WordPress and WooCommerce.
+
 ## What's where
 
 | Path | What it holds |
@@ -39,6 +53,7 @@ Open http://localhost:8888. The admin is at `/wp-admin`, with the standard wp-en
 | `themes/uthan-child/templates/` | Home, shop, product, cart, checkout and page layouts |
 | `themes/uthan-child/style.css` | The few styles theme.json can't express |
 | `plugins/uthan-configurator/` | Product options, live drawings, pricing and tests |
+| `playground/` | Setup steps for the browser demo |
 | `scripts/seed.php` | Sample products, pages and store settings |
 
 ## Credits

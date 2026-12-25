@@ -3,10 +3,10 @@
  * Fills a fresh install with Uthan's pages, products and demo checkout settings.
  * Safe to run again: it updates what it made before instead of adding copies.
  *
- * Run with: npm run seed
+ * Run with: npm run seed. The Playground demo runs it too, after defining UTHAN_SEED.
  */
 
-if ( ! defined( 'WP_CLI' ) || ! WP_CLI ) {
+if ( ! defined( 'ABSPATH' ) || ! ( defined( 'WP_CLI' ) || defined( 'UTHAN_SEED' ) ) ) {
 	exit;
 }
 
@@ -187,7 +187,7 @@ function uthan_image( $name, $alt ) {
 	}
 	$upload = wp_upload_bits( "uthan-$name.webp", null, file_get_contents( __DIR__ . "/images/$name.webp" ) );
 	if ( ! empty( $upload['error'] ) ) {
-		WP_CLI::error( $upload['error'] );
+		throw new RuntimeException( $upload['error'] );
 	}
 	$id = wp_insert_attachment(
 		array(
@@ -343,5 +343,6 @@ global $wp_rewrite;
 $wp_rewrite->init();
 $wp_rewrite->flush_rules( true );
 wc_delete_product_transients();
+delete_transient( '_wc_activation_redirect' );
 
-WP_CLI::success( count( $products ) . ' products and the store pages are ready.' );
+echo 'Success: ' . count( $products ) . " products and the store pages are ready.\n";

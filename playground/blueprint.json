@@ -1,0 +1,34 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Uthan",
+    "description": "A concept furniture store with a live product configurator.",
+    "author": "Abir Shahadat Purab"
+  },
+  "landingPage": "/product/dokkhin-lounge-chair/",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "7.2"
+  },
+  "steps": [
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip"
+      }
+    },
+    {
+      "step": "unzip",
+      "zipFile": {
+        "resource": "bundled",
+        "path": "/store.zip"
+      },
+      "extractToPath": "/wordpress/wp-content"
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require '/wordpress/wp-content/uthan-scripts/setup-demo.php';"
+    }
+  ]
+}
