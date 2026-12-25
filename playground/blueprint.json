@@ -10,7 +10,19 @@
     "php": "8.3",
     "wp": "7.2"
   },
+  "login": false,
   "steps": [
+    {
+      "step": "installTheme",
+      "themeData": {
+        "resource": "url",
+        "url": "https://downloads.wordpress.org/theme/twentytwentyfive.1.5.zip"
+      },
+      "ifAlreadyInstalled": "overwrite",
+      "options": {
+        "activate": false
+      }
+    },
     {
       "step": "installPlugin",
       "pluginData": {
