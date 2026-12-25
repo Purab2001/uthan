@@ -16,7 +16,19 @@ npm run seed
 
 Open http://localhost:8888. The admin is at `/wp-admin`, with the standard wp-env login (`admin` / `password`). Use it on your own computer only.
 
-`npm run seed` adds the products, pages and demo checkout. Running it again updates them and overwrites edits made to those same items in the admin.
+`npm run seed` adds the products, pages and demo checkout. Running it again updates them and overwrites edits made to those same items in the admin. Run it after changing `.wp-env.json` too, because wp-env then empties the uploads folder.
+
+`npm test` checks the configurator's prices, choices and orders against a real cart. It removes everything it creates.
+
+## The configurator
+
+`plugins/uthan-configurator` lets shoppers choose a size and materials, with a drawing, price and measurements that follow each choice.
+
+- The browser sends only the names of the chosen options. The server checks them and works out the price, so a changed request can't change what's charged.
+- Choices stay with the item through the cart, checkout, order and "order again".
+- If an option is withdrawn, items using it leave the cart and the shopper is told why.
+- Shop staff edit options under **Products > Edit > Configurator**.
+- Options are normal form fields, so buying also works without JavaScript.
 
 ## What's where
 
@@ -26,6 +38,7 @@ Open http://localhost:8888. The admin is at `/wp-admin`, with the standard wp-en
 | `themes/uthan-child/patterns/` | Header, footer, hero, featured pieces, materials and quote banner |
 | `themes/uthan-child/templates/` | Home, shop, product, cart, checkout and page layouts |
 | `themes/uthan-child/style.css` | The few styles theme.json can't express |
+| `plugins/uthan-configurator/` | Product options, live drawings, pricing and tests |
 | `scripts/seed.php` | Sample products, pages and store settings |
 
 ## Credits

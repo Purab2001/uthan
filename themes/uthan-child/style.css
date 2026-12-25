@@ -5,7 +5,7 @@ Description: Child theme of Twenty Twenty-Five for Uthan, a concept made-to-orde
 Author: Abir Shahadat Purab
 Author URI: https://abirshahadatpurab.me
 Template: twentytwentyfive
-Version: 0.1.0
+Version: 0.2.0
 Requires at least: 7.1
 Requires PHP: 7.4
 License: GPL-2.0-or-later
@@ -129,3 +129,15 @@ h1, h2, h3, h4 { font-stretch: 112%; text-wrap: balance; }
 	border-radius: 4px;
 	font: 500 1rem var(--wp--preset--font-family--hind-siliguri);
 }
+
+/* Configurable products: options on white, price and button in the green panel */
+:root {
+	--uthan-config-active: var(--wp--preset--color--accent-3);
+	--uthan-config-active-bg: var(--wp--preset--color--accent-5);
+	--uthan-config-panel: var(--wp--preset--color--accent-3);
+	--uthan-config-panel-text: var(--wp--preset--color--base);
+}
+.uthan-configurable .uthan-buy { padding: 0 !important; color: inherit !important; background: none !important; }
+.uthan-configurable .uthan-buy > .wp-block-group { display: none; }
+.uthan-configurable .uthan-buy form.cart { display: block; }
+.uthan-config-buy__total { font-family: var(--wp--preset--font-family--anek-latin); font-stretch: 112%; }

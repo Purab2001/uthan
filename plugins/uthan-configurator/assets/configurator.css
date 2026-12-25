@@ -1,0 +1,60 @@
+/* Themes can restyle the configurator through these variables. */
+:root {
+	--uthan-config-line: #6b7a72;
+	--uthan-config-active: #1e1e1e;
+	--uthan-config-active-bg: #f0f0f0;
+	--uthan-config-panel: transparent;
+	--uthan-config-panel-text: inherit;
+	--uthan-config-radius: 4px;
+}
+
+.uthan-configurable form.cart { display: block; }
+.uthan-config { display: grid; gap: 20px; margin-bottom: 22px; }
+.uthan-config__group { min-width: 0; margin: 0; padding: 0; border: 0; }
+.uthan-config__group legend { display: flex; justify-content: space-between; width: 100%; padding: 0; margin-bottom: 8px; font-weight: 600; }
+.uthan-config__extra { font-weight: 400; }
+.uthan-config__options { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.uthan-config__options:has(> :nth-child(4):last-child) { grid-template-columns: 1fr 1fr; }
+.uthan-config .uthan-config__option {
+	margin: 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 52px;
+	padding: 6px 12px;
+	box-sizing: border-box;
+	font-weight: 500;
+	line-height: 1.3;
+	border-radius: var(--uthan-config-radius);
+	box-shadow: inset 0 0 0 1px var(--uthan-config-line);
+	cursor: pointer;
+}
+.uthan-config__option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.uthan-config__option:has(input:checked) { background: var(--uthan-config-active-bg); box-shadow: inset 0 0 0 3px var(--uthan-config-active); }
+.uthan-config__option:has(input:focus-visible) { outline: 3px solid var(--uthan-config-active); outline-offset: 3px; }
+.uthan-config__swatch { flex: none; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.6); }
+.uthan-config__price { margin-left: auto; font-weight: 400; }
+
+.uthan-config-buy { padding: 20px; color: var(--uthan-config-panel-text); background: var(--uthan-config-panel); border-radius: var(--uthan-config-radius); }
+.uthan-config-buy__top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; }
+.uthan-config-buy__total { font-size: 2.5rem; font-weight: 700; line-height: 1.05; }
+.uthan-config-buy__sum { margin: 12px 0 14px; font-size: 0.9375rem; }
+.uthan-config-buy__add { display: flex; gap: 12px; }
+.uthan-config-buy__add .single_add_to_cart_button { flex: 1; }
+
+.uthan-preview { position: relative; min-height: 420px; height: 100%; overflow: hidden; }
+.uthan-preview__room { position: absolute; inset: 0; width: 100%; height: 100%; }
+.uthan-preview__piece {
+	--wood: var(--uc-wood, #a9583a);
+	--wood-mid: color-mix(in srgb, var(--wood) 82%, #1a0d05);
+	--wood-dark: color-mix(in srgb, var(--wood) 62%, #1a0d05);
+	position: absolute;
+	left: 50%;
+	bottom: 7%;
+	width: min(76%, 480px);
+	transform: translateX(-50%);
+}
+.uthan-preview__piece.is-wide { width: min(88%, 620px); }
+.uthan-preview__piece svg { position: relative; display: block; width: 100%; height: auto; }
+.uthan-preview__piece::before { content: ""; position: absolute; left: 2%; right: -4%; bottom: 0; height: 34px; border-radius: 50%; background: #6f1d13; }

@@ -71,3 +71,24 @@ function uthan_label_dimensions( $text, $dimensions ) {
 	);
 }
 add_filter( 'woocommerce_format_dimensions', 'uthan_label_dimensions', 10, 2 );
+
+/**
+ * Shows the lead time beside the configurator's total.
+ *
+ * @return string
+ */
+function uthan_configurator_note() {
+	return __( 'Made to order in 5 to 6 weeks', 'uthan' );
+}
+add_filter( 'uthan_configurator_note', 'uthan_configurator_note' );
+
+/**
+ * Loads the theme's styles after the configurator's defaults, so the theme's colours win.
+ */
+function uthan_style_after_configurator() {
+	$style = wp_styles()->query( 'uthan-style' );
+	if ( $style && wp_style_is( 'uthan-configurator', 'enqueued' ) ) {
+		$style->deps[] = 'uthan-configurator';
+	}
+}
+add_action( 'wp_enqueue_scripts', 'uthan_style_after_configurator', 30 );

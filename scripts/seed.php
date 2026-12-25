@@ -176,6 +176,13 @@ function uthan_image( $name, $alt ) {
 		)
 	);
 	if ( $existing ) {
+		// wp-env empties the uploads folder when .wp-env.json changes, so put missing files back.
+		$file = get_attached_file( $existing[0] );
+		if ( ! file_exists( $file ) ) {
+			wp_mkdir_p( dirname( $file ) );
+			copy( __DIR__ . "/images/$name.webp", $file );
+			wp_update_attachment_metadata( $existing[0], wp_generate_attachment_metadata( $existing[0], $file ) );
+		}
 		return $existing[0];
 	}
 	$upload = wp_upload_bits( "uthan-$name.webp", null, file_get_contents( __DIR__ . "/images/$name.webp" ) );
@@ -209,14 +216,89 @@ $wipe  = '<strong>Weekly:</strong> wipe with a dry cloth, and mop up spills stra
 
 // image, SKU, name, price, category, featured, summary, L x W x H, attributes, alt, care.
 $products = array(
-	array( 'chair', 'UTH-CHAIR', 'Dokkhin lounge chair', 420, 'Seating', true, 'A low, wide seat with a woven back that lets the breeze through.', array( 72, 68, 78 ), array( 'Seat height' => '40 cm', 'Narrowest doorway' => '74 cm', 'Material' => 'Mahogany and cane' ), 'Lounge chair with a cane back and marigold cushion', array( $weave, $oil, $cover ) ),
+	array( 'chair', 'UTH-CHAIR', 'Dokkhin lounge chair', 420, 'Seating', true, 'A low, wide seat with a woven back that lets the breeze through.', array( 72, 68, 78 ), array( 'Seat height' => '40 cm', 'Narrowest doorway' => '74 cm' ), 'Lounge chair with a cane back and marigold cushion', array( $weave, $oil, $cover ) ),
 	array( 'stool', 'UTH-MORA', 'Mora stool', 95, 'Seating', true, 'Hand-tied cane, light enough to move with one hand.', array( 38, 38, 45 ), array( 'Material' => 'Cane and mahogany' ), 'Round cane stool with a red seat', array( $weave, $cover ) ),
-	array( 'table', 'UTH-ADDA', 'Adda table', 240, 'Tables and storage', true, 'A round top sized for tea, snacks and long talks.', array( 80, 80, 42 ), array( 'Material' => 'Mahogany' ), 'Round wooden table on four slim legs', array( $wipe, $oil, '<strong>Always:</strong> use a mat under hot cups and pans.' ) ),
-	array( 'shelf', 'UTH-TAAK', 'Taak shelf', 310, 'Tables and storage', true, 'Three open shelves for books, bowls and plants.', array( 32, 90, 120 ), array( 'Load per shelf' => '20 kg', 'Material' => 'Mahogany' ), 'Open wooden shelf holding books and pots', array( $wipe, $oil, '<strong>Always:</strong> fix it to the wall if children are around.' ) ),
+	array( 'table', 'UTH-ADDA', 'Adda table', 240, 'Tables and storage', true, 'A round top sized for tea, snacks and long talks.', array( 80, 80, 42 ), array( 'Top thickness' => '3 cm' ), 'Round wooden table on four slim legs', array( $wipe, $oil, '<strong>Always:</strong> use a mat under hot cups and pans.' ) ),
+	array( 'shelf', 'UTH-TAAK', 'Taak shelf', 310, 'Tables and storage', true, 'Three open shelves for books, bowls and plants.', array( 32, 90, 120 ), array( 'Load per shelf' => '20 kg' ), 'Open wooden shelf holding books and pots', array( $wipe, $oil, '<strong>Always:</strong> fix it to the wall if children are around.' ) ),
 	array( 'swing', 'UTH-DOLNA', 'Dolna swing', 380, 'Seating', false, 'A two-person swing on thick jute rope, for a veranda or a large room.', array( 60, 130, 55 ), array( 'Rope length' => '250 cm', 'Material' => 'Mahogany and jute rope' ), 'Wooden swing with a red cushion on jute ropes', array( '<strong>Monthly:</strong> check the ropes and ceiling hooks for wear.', $oil, $cover ) ),
 	array( 'lowstool', 'UTH-PIRI', 'Piri low seat', 60, 'Seating', false, 'The kitchen classic: a flat wooden seat, close to the floor.', array( 30, 42, 14 ), array( 'Material' => 'Mahogany' ), 'Low flat wooden seat', array( $wipe, $oil ) ),
 	array( 'mat', 'UTH-PATI', 'Pati floor mat', 75, 'Floor and small things', false, 'A cool woven mat in a diamond pattern, with a cotton border.', array( 180, 120, 1 ), array( 'Material' => 'Woven cane with cotton edging' ), 'Woven floor mat with a red and green diamond pattern', array( '<strong>Weekly:</strong> shake it out, then wipe along the weave with a damp cloth.', '<strong>Always:</strong> roll it to store it. Folding cracks the strips.' ) ),
 	array( 'basket', 'UTH-JHURI', 'Jhuri basket', 45, 'Floor and small things', false, 'A deep handled basket for laundry, toys or firewood.', array( 40, 40, 38 ), array( 'Material' => 'Cane' ), 'Deep cane basket with a red band and a tall handle', array( $weave, $cover ) ),
+);
+
+/* Configurator options, by SKU. The ids match the drawings in the plugin. */
+$woods    = array(
+	'id'      => 'wood',
+	'label'   => 'Wood',
+	'default' => 'mahogany',
+	'options' => array(
+		array( 'id' => 'mahogany', 'label' => 'Mahogany', 'color' => '#A9583A' ),
+		array( 'id' => 'jackfruit', 'label' => 'Jackfruit', 'color' => '#CB923F', 'price' => 40 ),
+		array( 'id' => 'teak', 'label' => 'Teak', 'color' => '#8F6238', 'price' => 90 ),
+	),
+);
+$configurators = array(
+	'UTH-CHAIR' => array(
+		'preview' => 'chair',
+		'groups'  => array(
+			array(
+				'id'      => 'size',
+				'label'   => 'Size',
+				'options' => array(
+					array( 'id' => 'one-seat', 'label' => 'One seat', 'width' => 68, 'depth' => 72, 'height' => 78 ),
+					array( 'id' => 'two-seats', 'label' => 'Two seats', 'price' => 260, 'width' => 124, 'depth' => 72, 'height' => 78 ),
+				),
+			),
+			$woods,
+			array(
+				'id'      => 'weave',
+				'label'   => 'Weave',
+				'options' => array(
+					array( 'id' => 'cane', 'label' => 'Cane' ),
+					array( 'id' => 'jute', 'label' => 'Jute', 'price' => 25 ),
+				),
+			),
+			array(
+				'id'      => 'cushion',
+				'label'   => 'Cushion',
+				'default' => 'marigold',
+				'options' => array(
+					array( 'id' => 'none', 'label' => 'None' ),
+					array( 'id' => 'marigold', 'label' => 'Marigold', 'color' => '#E9B63B', 'price' => 45 ),
+					array( 'id' => 'shutter', 'label' => 'Shutter', 'color' => '#17493C', 'price' => 45 ),
+					array( 'id' => 'indigo', 'label' => 'Indigo', 'color' => '#2B3F73', 'price' => 45 ),
+				),
+			),
+		),
+	),
+	'UTH-ADDA'  => array(
+		'preview' => 'table',
+		'groups'  => array(
+			array(
+				'id'      => 'size',
+				'label'   => 'Size',
+				'options' => array(
+					array( 'id' => '80-cm', 'label' => '80 cm', 'width' => 80, 'depth' => 80, 'height' => 42 ),
+					array( 'id' => '100-cm', 'label' => '100 cm', 'price' => 70, 'width' => 100, 'depth' => 100, 'height' => 42 ),
+				),
+			),
+			$woods,
+		),
+	),
+	'UTH-TAAK'  => array(
+		'preview' => 'shelf',
+		'groups'  => array(
+			array(
+				'id'      => 'size',
+				'label'   => 'Size',
+				'options' => array(
+					array( 'id' => 'three-shelves', 'label' => 'Three shelves', 'width' => 90, 'depth' => 32, 'height' => 120 ),
+					array( 'id' => 'four-shelves', 'label' => 'Four shelves', 'price' => 60, 'width' => 90, 'depth' => 32, 'height' => 155 ),
+				),
+			),
+			$woods,
+		),
+	),
 );
 
 foreach ( $products as $order => $row ) {
@@ -251,6 +333,9 @@ foreach ( $products as $order => $row ) {
 			'reviews_allowed'   => false,
 		)
 	);
+	if ( isset( $configurators[ $sku ] ) && class_exists( 'Uthan_Configurator_Options' ) ) {
+		$product->update_meta_data( Uthan_Configurator_Options::META, Uthan_Configurator_Options::sanitize( $configurators[ $sku ] ) );
+	}
 	$product->save();
 }
 

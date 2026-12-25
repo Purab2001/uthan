@@ -1,0 +1,11 @@
+#woocommerce-product-data ul.wc-tabs li.uthan_configurator_options a::before { content: "\f309"; font-family: dashicons; }
+.uthan-admin-group { margin: 12px; padding: 12px; border: 1px solid #c3c4c7; }
+.uthan-admin-group__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.uthan-admin-group__table { overflow-x: auto; margin-bottom: 8px; }
+.uthan-admin-group table { width: 100%; min-width: 620px; }
+.uthan-admin-group th { padding: 4px; font-weight: 600; text-align: left; }
+.uthan-admin-group td { padding: 4px; }
+.uthan-admin-group input:is([type="text"], [type="number"]) { float: none !important; width: 100% !important; }
+.uthan-admin-group__head input[type="text"] { max-width: 260px; font-weight: 600; }
+.uthan-admin-group th:nth-child(1) { width: 26%; }
+.uthan-admin-group th:nth-child(3) { width: 18%; }

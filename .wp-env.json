@@ -3,7 +3,7 @@
   "phpVersion": "8.3",
   "port": 8888,
   "testsEnvironment": false,
-  "plugins": ["https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip"],
+  "plugins": ["https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip", "./plugins/uthan-configurator"],
   "themes": ["https://downloads.wordpress.org/theme/twentytwentyfive.1.5.zip", "./themes/uthan-child"],
   "mappings": { "wp-content/uthan-scripts": "./scripts" },
   "config": { "WP_DEBUG": true, "WP_DEBUG_LOG": true, "WP_DEBUG_DISPLAY": false, "SCRIPT_DEBUG": false }
